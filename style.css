@@ -411,9 +411,9 @@ html[dir=rtl] .gn text.nm{font-family:var(--ar)}
 
 /* editorial layout for desktop only (2026-12-18); phones keep the app look */
 @media (min-width:700px){
-main{max-width:1240px;margin:0 auto;padding:32px 40px 56px}
+main{max-width:1480px;margin:0;padding:32px 16px 56px}
 main.wide,main.graphmain{max-width:none}
-.foot{max-width:1240px;margin:0 auto;padding-inline:40px}
+.foot{max-width:1480px;margin:0;padding-inline:16px}
 /* home: posts on the left, map and search help on the right */
 main.home{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:56px;align-items:start}
 main.home>.hero{grid-column:1/-1}
@@ -424,7 +424,7 @@ main.home>.homefind>*{flex:none;min-height:0}
 main.home>.homefind .valink{border-inline-start:0;border-top:1px solid var(--line);padding:14px 0 0}
 main.home>.hideme{grid-column:1/-1;grid-row:5}
 /* info pages: text on the left, sub-pages and next/previous on the right */
-main:has(>article.prose){display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto 1fr;column-gap:56px;align-items:start}
+main:has(>article.prose){display:grid;grid-template-columns:minmax(0,860px) minmax(260px,1fr);grid-template-rows:auto auto auto 1fr;column-gap:56px;align-items:start}
 main:has(>article.prose)>*{grid-column:1/-1}
 main:has(>article.prose)>article.prose{grid-column:1;grid-row:2/span 3}
 main:has(>article.prose)>.infonav{position:sticky;top:90px}
