@@ -512,6 +512,12 @@
     return '<div class="card oldline"><h2>' + t('oldTitle') + ' <span class="tag">' + t('oldTag') + '</span></h2><p class="muted">' + esc(ar ? OLD.source_ar : OLD.source_en) + '</p>' +
       '<p>' + t('oldBack') + '</p><ol>' + OLD.chain.map(function (x) { return '<li dir="auto">' + esc(ar ? x[0] : x[1]) + '</li>'; }).join('') + '</ol></div>';
   }
+  // notes that belong to the site, not to the GEDCOM
+  var JOIN_NOTE = {
+    ar: 'يظهر آل طه من الكابري في الشجرة تحت رافع. أما كيف يتصل النسب بالضبط بين طه ورافع المذكور في لوحة العائلة، فما زلنا نبحث فيه.',
+    en: "Aal Taha of al-Kabri are shown in the tree under Rafi'. How exactly the line runs between Taha and the Rafi' named on the family board is still being looked into."
+  };
+  var SITE_NOTES = {B314: JOIN_NOTE, T20: JOIN_NOTE};
   function viewPerson(id) {
     var p = P[id]; if (!p) return viewHome();
     setNav('');
@@ -543,7 +549,7 @@
       '<h2 style="margin-top:16px">' + t('siblings') + ' (' + sibs.length + ')</h2>' +
       (sibs.length ? '<ul class="plist">' + sibs.map(li).join('') + '</ul>' : '<p class="muted">' + t('none') + '</p>') + '</div></div>' +
       (OLD && id === ROOTS[0] ? oldCard() : '') +
-      (p.n ? '<div class="card notes"><h2>' + t('notes') + '</h2>' + p.n.map(function (n) { return '<p dir="auto">' + esc(n) + '</p>'; }).join('') + '</div>' : '');
+      (p.n || SITE_NOTES[id] ? '<div class="card notes"><h2>' + t('notes') + '</h2>' + (SITE_NOTES[id] ? [SITE_NOTES[id][LANG === 'ar' ? 'ar' : 'en']] : []).concat(p.n || []).map(function (n) { return '<p dir="auto">' + esc(n) + '</p>'; }).join('') + '</div>' : '');
     document.title = plain(p) + ' · ' + t('brand');
   }
 
